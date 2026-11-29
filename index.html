@@ -471,9 +471,24 @@
     </main>
 
     <footer>
-        <div class="related-links" aria-label="Related links">
-            <span data-i18n="footer.friends">Friends ♥</span>
-            <a href="https://zwrong.github.io" target="_blank" rel="noopener noreferrer">Vinen</a>
+        <div class="footer-meta">
+            <div class="related-links" aria-label="Related links">
+                <span data-i18n="footer.friends">Friends ♥</span>
+                <a href="https://zwrong.github.io" target="_blank" rel="noopener noreferrer">Vinen</a>
+            </div>
+            <div class="visit-stats" id="visit-stats" hidden aria-live="polite">
+                <svg class="visit-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+                    <path d="M2 12s3.8-6.5 10-6.5S22 12 22 12s-3.8 6.5-10 6.5S2 12 2 12Z"></path>
+                    <circle cx="12" cy="12" r="3"></circle>
+                </svg>
+                <span data-i18n="footer.viewsLabel">Views</span>
+                <strong id="visit-pv">--</strong>
+                <span class="visit-uv-wrap" id="visit-uv-wrap" hidden>
+                    <span class="visit-sep" aria-hidden="true">·</span>
+                    <span data-i18n="footer.visitorsLabel">Visitors</span>
+                    <strong id="visit-uv">--</strong>
+                </span>
+            </div>
         </div>
         <p data-i18n="footer.copy">&copy; 2026 Zijian Luo aka Jack. Built with code.</p>
     </footer>

@@ -184,6 +184,8 @@ document.addEventListener("DOMContentLoaded", () => {
             "skills.analysis": "Analysis & Testing",
             "skills.aiSystems": "AI & Systems",
             "footer.friends": "Friends ♥",
+            "footer.viewsLabel": "Views",
+            "footer.visitorsLabel": "Visitors",
             "footer.copy": "© 2026 Zijian Luo aka Jack. Built with code."
         },
         zh: {
@@ -255,6 +257,8 @@ document.addEventListener("DOMContentLoaded", () => {
             "skills.analysis": "分析与测试",
             "skills.aiSystems": "系统与 AI",
             "footer.friends": "友情链接 ♥",
+            "footer.viewsLabel": "总访问量",
+            "footer.visitorsLabel": "访客数",
             "footer.copy": "© 2026 罗子健（Jack）. 用代码构建。"
         }
     };
@@ -336,6 +340,37 @@ document.addEventListener("DOMContentLoaded", () => {
         if (initialLang !== 'en') {
             applyLanguage(initialLang, false);
         }
+    }
+
+    const visitStats = document.querySelector('#visit-stats');
+    const visitPvEl = document.querySelector('#visit-pv');
+    const visitUvWrap = document.querySelector('#visit-uv-wrap');
+    const visitUvEl = document.querySelector('#visit-uv');
+
+    if (visitStats && visitPvEl) {
+        const canonicalUrl = 'https://zijianluo2000.vercel.app/';
+        const formatCount = n => Number(n).toLocaleString();
+
+        fetch('https://events.vercount.one/api/v2/log', {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({ url: canonicalUrl, token: '' })
+        })
+            .then(res => (res.ok ? res.json() : null))
+            .then(payload => {
+                const data = payload?.data;
+                if (!data || typeof data.site_pv !== 'number') return;
+
+                visitPvEl.textContent = formatCount(data.site_pv);
+                if (visitUvWrap && visitUvEl && typeof data.site_uv === 'number' && data.site_uv > 0) {
+                    visitUvEl.textContent = formatCount(data.site_uv);
+                    visitUvWrap.hidden = false;
+                }
+                visitStats.hidden = false;
+            })
+            .catch(() => {
+                // Keep counter hidden if the analytics endpoint is unreachable.
+            });
     }
 
     const sectionNavLinks = Array.from(document.querySelectorAll('.nav-links a[href^="#"]'));
