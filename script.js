@@ -129,6 +129,7 @@ document.addEventListener("DOMContentLoaded", () => {
             "nav.blog": "Blog",
             "nav.news": "News",
             "nav.resume": "Resume",
+            "resume.href": "assets/pdf/cv.pdf",
             "nav.langSwitcher": "Language switcher",
             "hero.greeting": "AI Agents & Post-training Researcher",
             "hero.firstName": "Zijian",
@@ -203,6 +204,7 @@ document.addEventListener("DOMContentLoaded", () => {
             "nav.blog": "博客",
             "nav.news": "动态",
             "nav.resume": "简历",
+            "resume.href": "assets/pdf/cv_chinese.pdf",
             "nav.langSwitcher": "语言切换",
             "hero.greeting": "AI Agent 与后训练研究者",
             "hero.firstName": "罗子健",
@@ -300,6 +302,13 @@ document.addEventListener("DOMContentLoaded", () => {
                 const key = el.getAttribute('data-i18n-title');
                 if (Object.prototype.hasOwnProperty.call(dict, key)) {
                     el.setAttribute('title', dict[key]);
+                }
+            });
+
+            document.querySelectorAll('[data-i18n-href]').forEach(el => {
+                const key = el.getAttribute('data-i18n-href');
+                if (Object.prototype.hasOwnProperty.call(dict, key)) {
+                    el.setAttribute('href', dict[key]);
                 }
             });
 
